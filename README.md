@@ -1,25 +1,73 @@
-# agreements-bot
+# Agreements Bot 🤝
 
-A Slack bot that detects when a team "agrees" on something, remembers the exact message, and resurfaces it when the same topic comes up again to prevent re-arguing.
+**Stop re-arguing decisions. Let Slack remember for you.**
 
-## Features
+A Slack bot that detects when your team makes a decision, remembers it verbatim, and resurfaces it when someone tries to re-open the debate.
 
-- Detects agreement patterns in Slack threads
-- Stores agreements verbatim (no AI summarization)
-- Resurfaces relevant past agreements when topics come up again
-- Daily decay checks for stale agreements
-
-## Tech Stack
-
-- Node.js + TypeScript
-- Express
-- PostgreSQL + Prisma
-- Slack Events API + Interactivity
-- node-cron for scheduled jobs
+[![Product Hunt](https://img.shields.io/badge/Product%20Hunt-Launch-orange)](https://www.producthunt.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ---
 
-## Setup Instructions
+## 🚀 Deployment Options
+
+### Self-Hosted (Available Now)
+Deploy your own instance in ~10 minutes. You control your data.
+
+**One-click deploys:**
+
+[![Deploy on Railway](https://railway.app/button.svg)](https://railway.app/template/agreements-bot)
+
+Or deploy manually to Railway, Render, Fly.io, or your own server.
+
+### Hosted Version (Coming Soon) ☁️
+One-click "Add to Slack" — no deployment needed. Join the waitlist: [agreements-bot.com](https://agreements-bot.com) *(coming soon)*
+
+---
+
+## ✨ Features
+
+- **🔍 Smart Detection** — Recognizes when someone says "Let's agree to...", "We decided...", "Going forward..."
+- **💾 Verbatim Storage** — Stores the exact message, no AI summarization or paraphrasing
+- **🧠 Auto-Resurface** — When someone asks "Should we reconsider X?", the bot reminds them of the original decision
+- **⏰ Decay Checks** — DMs agreement authors after 30 days to confirm decisions are still valid
+- **🚫 Anti-Spam** — Rate limits prevent notification fatigue (max 2 prompts/channel/day)
+
+## 🎬 How It Works
+
+1. **Someone makes a decision in a thread:**
+   > "Let's agree to always write tests before merging PRs"
+
+2. **Bot detects it and asks:**
+   > 👀 This sounds like something the team just agreed on.
+   > Want me to remember it so we don't re-argue later?
+   > `[✅ Remember]` `[🙈 Ignore]`
+
+3. **Weeks later, someone questions it:**
+   > "Should we reconsider the testing requirement?"
+
+4. **Bot resurfaces the original decision:**
+   > 🧠 We already agreed on this earlier:
+   > > "Let's agree to always write tests before merging PRs"
+   > 
+   > Is this still true?
+   > `[👍 Still true]` `[🔄 Needs update]`
+
+---
+
+## 🛠 Tech Stack
+
+| Component | Technology |
+|-----------|------------|
+| Runtime | Node.js + TypeScript |
+| Framework | Express |
+| Database | PostgreSQL + Prisma |
+| Slack | Events API + Interactivity |
+| Scheduler | node-cron |
+
+---
+
+## 📦 Self-Hosted Setup
 
 ### 1. Prerequisites
 
