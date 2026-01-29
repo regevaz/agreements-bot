@@ -1,0 +1,21 @@
+// Common English stopwords to remove from keyword extraction
+export const STOPWORDS = new Set([
+  'a', 'an', 'the', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for',
+  'of', 'with', 'by', 'from', 'as', 'is', 'was', 'are', 'were', 'been',
+  'be', 'have', 'has', 'had', 'do', 'does', 'did', 'will', 'would', 'could',
+  'should', 'may', 'might', 'must', 'shall', 'can', 'need', 'dare', 'ought',
+  'used', 'it', 'its', 'this', 'that', 'these', 'those', 'i', 'you', 'he',
+  'she', 'we', 'they', 'what', 'which', 'who', 'whom', 'when', 'where',
+  'why', 'how', 'all', 'each', 'every', 'both', 'few', 'more', 'most',
+  'other', 'some', 'such', 'no', 'nor', 'not', 'only', 'own', 'same', 'so',
+  'than', 'too', 'very', 's', 't', 'just', 'don', 'now', 'our', 'your',
+  'his', 'her', 'their', 'my', 'me', 'him', 'them', 'us', 'here', 'there',
+  'if', 'then', 'else', 'about', 'into', 'through', 'during', 'before',
+  'after', 'above', 'below', 'between', 'under', 'again', 'further',
+  'once', 'any', 'up', 'down', 'out', 'off', 'over', 'under', 'am', 'being',
+  'let', 'lets', "let's", 'go', 'going', 'get', 'got', 'make', 'made',
+  'think', 'know', 'see', 'come', 'came', 'want', 'use', 'find', 'give',
+  'tell', 'try', 'leave', 'call', 'keep', 'put', 'also', 'back', 'well',
+  'way', 'even', 'new', 'because', 'like', 'yeah', 'yes', 'ok', 'okay',
+  'sure', 'right', 'actually', 'probably', 'really', 'basically',
+]);

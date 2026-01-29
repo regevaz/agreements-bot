@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Stores remembered agreements
+model Agreement {
+  id              String    @id @default(cuid())
+  workspaceId     String    @map("workspace_id")
+  channelId       String    @map("channel_id")
+  threadTs        String    @map("thread_ts")
+  messageTs       String    @map("message_ts")
+  authorUserId    String    @map("author_user_id")
+  messageText     String    @map("message_text")
+  keywords        String[]  // Simple tokens minus stopwords
+  active          Boolean   @default(true)
+  createdAt       DateTime  @default(now()) @map("created_at")
+  lastResurfacedAt DateTime? @map("last_resurfaced_at")
+  decayDmSentAt   DateTime? @map("decay_dm_sent_at")
+
+  @@unique([channelId, messageTs])
+  @@index([channelId, active])
+  @@index([workspaceId])
+  @@index([createdAt])
+  @@map("agreements")
+}
+
+// Tracks whether we've already prompted in a thread (max 1 per thread lifetime)
+model ThreadState {
+  id          String   @id @default(cuid())
+  workspaceId String   @map("workspace_id")
+  channelId   String   @map("channel_id")
+  threadTs    String   @map("thread_ts")
+  prompted    Boolean  @default(false)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@unique([channelId, threadTs])
+  @@map("thread_states")
+}
+
+// Rate limits per channel per day (max 2 detection prompts per channel per day)
+model ChannelRateLimit {
+  id          String   @id @default(cuid())
+  workspaceId String   @map("workspace_id")
+  channelId   String   @map("channel_id")
+  dateBucket  String   @map("date_bucket") // YYYY-MM-DD format
+  promptCount Int      @default(0) @map("prompt_count")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@unique([channelId, dateBucket])
+  @@map("channel_rate_limits")
+}
+
+// Tracks resurfacing cooldowns (don't resurface same agreement within 24h)
+model ResurfaceCooldown {
+  id           String   @id @default(cuid())
+  agreementId  String   @map("agreement_id")
+  channelId    String   @map("channel_id")
+  resurfacedAt DateTime @default(now()) @map("resurfaced_at")
+
+  @@index([agreementId, resurfacedAt])
+  @@index([channelId])
+  @@map("resurface_cooldowns")
+}
